@@ -4,6 +4,8 @@ pub mod beloneauth;
 
 pub mod learnstruct;
 
+pub mod allarray;
+
 pub mod livelife;
 
 pub mod learntrait;
