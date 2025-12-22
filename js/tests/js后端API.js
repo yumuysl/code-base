@@ -4,15 +4,22 @@
 /* let process = require('process')
 console.log("precess模块", process.versions); */
 
-
 /*_ _ _ _ _ _ _ _ _ _   二、Buffer模块   _ _ _ _ _ _ _ _ _ _*/
-
 
 /*_ _ _ _ _ _ _ _ _ _   三、fs模块   _ _ _ _ _ _ _ _ _ _*/
 
+import fs from "fs/promises";
+
+let path = "F:/code/myProjects/code-base/js/excel/testfiles/data.json";
+fs.stat(path)
+  .then((res) => {
+    console.log("文件信息：", res);
+  })
+  .catch((err) => {
+    console.log(("错误：", err));
+  });
 
 /*_ _ _ _ _ _ _ _ _ _   四、stream模块   _ _ _ _ _ _ _ _ _ _*/
-
 
 /*_ _ _ _ _ _ _ _ _ _   五、vm模块   _ _ _ _ _ _ _ _ _ _*/
 /* const vm = require('node:vm');
@@ -56,7 +63,6 @@ Promise.resolve().then(()=>{
 
 console.log("同步代码") */
 
-
 /*_ _ _ _ _ _ _ _ _ _   七、 stream流   _ _ _ _ _ _ _ _ _ _*/
 
 /* const rs = fs.createReadStream('js后端API.js',{
@@ -78,7 +84,6 @@ ws.write('ddd')
 ws.on('close',()=>{
   console.log('完成')
 }) */
-
 
 /*_ _ _ _ _ _ _ _ _ _   八、 net模块   _ _ _ _ _ _ _ _ _ _*/
 
@@ -117,7 +122,6 @@ server.on('error',(err)=>{
     console.log(err)
   }
 }) */
-
 
 // class MyTransfromCode{
 //   constructor(){
@@ -187,7 +191,6 @@ server.on('connection', socket=>{
   socket.end()
 }) */
 
-
 /*_ _ _ _ _ _ _ _ _ _   九、http   _ _ _ _ _ _ _ _ _ _*/
 
 // const http = require('http');
@@ -218,34 +221,37 @@ server.on('connection', socket=>{
 //   console.log('外部服务端正在监听中....')
 // });
 
-const http = require('http');
+// const http = require('http');
+//
+// let options = {
+//   host: "localhost",
+//   port: 1234,
+//   path: "/?a=1",
+//   method: "POST",
+//   headers: {
+//     "Content-type": "application/json"
+//   }
+// }
+//
+// const agentForClient = http.createServer((requese, response)=>{
+//   const agentForServer = http.request(options, (res)=>{
+//     //发送给本地
+//     let dataAll = [];
+//     res.on("data", data=>{
+//       dataAll.push(data);
+//     });
+//     res.on("end", ()=>{
+//       response.setHeader("Content-type", "text/html;charset=utf-8")
+//       response.end(dataAll.toString());
+//       console.log("数据已返回本地")
+//     })
+//   })
+//   agentForServer.end("客户端已收到")
+// })
+//
+// agentForClient.listen('2345', ()=>{
+//   console.log("代理已开启")
+// })
 
-let options = {
-  host: "localhost",
-  port: 1234,
-  path: "/?a=1",
-  method: "POST",
-  headers: {
-    "Content-type": "application/json"
-  }
-}
-
-const agentForClient = http.createServer((requese, response)=>{
-  const agentForServer = http.request(options, (res)=>{
-    //发送给本地
-    let dataAll = [];
-    res.on("data", data=>{
-      dataAll.push(data);
-    });
-    res.on("end", ()=>{
-      response.setHeader("Content-type", "text/html;charset=utf-8")
-      response.end(dataAll.toString());
-      console.log("数据已返回本地")
-    })
-  })
-  agentForServer.end("客户端已收到")
-})
-
-agentForClient.listen('2345', ()=>{
-  console.log("代理已开启")
-})
+// let day = new Date();
+// console.log("day：", day.getFullYear() + "-" + day.getMonth());

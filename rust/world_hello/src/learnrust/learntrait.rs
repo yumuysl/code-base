@@ -64,3 +64,17 @@ pub fn t_fan() {
     let result = largest(&char_list);
     println!("The largest char is {}", result);
 }
+
+struct Buffer<const N: usize> {
+    data: [u8; N],
+}
+
+const fn compute_buffer_size(factor: usize) -> usize {
+    factor * 1024
+}
+
+pub fn create_buffer() {
+    const SIZE: usize = compute_buffer_size(4);
+    let buffer = Buffer::<SIZE> { data: [0; SIZE] };
+    println!("Buffer size: {} bytes", buffer.data.len());
+}

@@ -2,6 +2,8 @@ pub mod basetype;
 
 pub mod beloneauth;
 
+pub mod learnstruct;
+
 pub mod livelife;
 
 pub mod learntrait;
