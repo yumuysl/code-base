@@ -16,4 +16,4 @@ console.log(objData.add(1, 2)); // 3
 console.log(objData.add(1, 2)); // 3
 console.log(objData.add(1, 2)); //
 
-//export {};
+export {};
