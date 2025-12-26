@@ -6,9 +6,10 @@
 // use world_hello::learnrust::basetype;
 // use world_hello::learnrust::beloneauth;
 // use world_hello::learnrust::learnstruct;
-// use world_hello::learnrust::{self, allarray, learntrait, livelife};
 use world_hello::learnrust::closure;
 use world_hello::learnrust::mindpoint;
+use world_hello::learnrust::{self, allarray, learntrait, livelife};
+use world_hello::structdata::link;
 
 fn main() {
     // println!("基本类型：");
@@ -36,6 +37,9 @@ fn main() {
     // println!("循环：");
     // cycle::getstrings();
 
+    print!("生命周期：");
+    livelife::test3();
+
     println!("闭包：");
     closure::add_number();
     closure::train();
@@ -44,4 +48,7 @@ fn main() {
     mindpoint::boxpoint();
     mindpoint::box_copy();
     mindpoint::vec_box();
+
+    // println!("链表：");
+    // link::test();
 }
