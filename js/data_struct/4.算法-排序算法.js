@@ -215,11 +215,12 @@ console.log(myarray, myarray.length);
 let paixu = new Sort();
 
 //冒泡
-paixu.maoPaoSort(myarray);
-console.log("排序后", myarray, myarray.length);
+// paixu.maoPaoSort(myarray);
+// console.log("排序后", myarray, myarray.length);
 
 //选择
-//paixu.selecSort(myarray);
+paixu.selecSort(myarray);
+console.log("排序后：", myarray, myarray.length);
 
 //插入
 //paixu.insertSort(myarray);
