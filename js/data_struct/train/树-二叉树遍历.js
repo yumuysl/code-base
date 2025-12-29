@@ -1,15 +1,15 @@
 //广度优先算法
 function guangduGet(root) {
   const result = [];
-  result.push(root);
-  let currentNode = null;
-  while (result.length === 0) {
-    currentNode = result.pop();
+  const nodeList = [root];
+  while (nodeList.length === 0) {
+    let currentNode = nodeList.shift();
+    result.push(currentNode.value);
     if (!!currentNode.left) {
-      result.push(currentNode.left);
+      nodeList.push(currentNode.left);
     }
     if (!!currentNode.right) {
-      result.push(currentNode.result);
+      nodeList.push(currentNode.result);
     }
   }
 }
