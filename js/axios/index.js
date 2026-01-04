@@ -29,7 +29,7 @@ async function chatCompletion() {
         },
         {
           role: "user",
-          content: "请查看react的最新版本",
+          content: "JS基础语法详解",
         },
       ],
       model: models[0],

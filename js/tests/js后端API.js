@@ -7,17 +7,17 @@ console.log("precess模块", process.versions); */
 /*_ _ _ _ _ _ _ _ _ _   二、Buffer模块   _ _ _ _ _ _ _ _ _ _*/
 
 /*_ _ _ _ _ _ _ _ _ _   三、fs模块   _ _ _ _ _ _ _ _ _ _*/
-
-import fs from "fs/promises";
-
-let path = "F:/code/myProjects/code-base/js/excel/testfiles/data.json";
-fs.stat(path)
-  .then((res) => {
-    console.log("文件信息：", res);
-  })
-  .catch((err) => {
-    console.log(("错误：", err));
-  });
+//
+// import fs from "fs/promises";
+//
+// let path = "F:/code/myProjects/code-base/js/excel/testfiles/data.json";
+// fs.stat(path)
+//   .then((res) => {
+//     console.log("文件信息：", res);
+//   })
+//   .catch((err) => {
+//     console.log(("错误：", err));
+//   });
 
 /*_ _ _ _ _ _ _ _ _ _   四、stream模块   _ _ _ _ _ _ _ _ _ _*/
 
@@ -255,3 +255,11 @@ server.on('connection', socket=>{
 
 // let day = new Date();
 // console.log("day：", day.getFullYear() + "-" + day.getMonth());
+
+const dataStr = "my friend";
+const dataNum = "5";
+const dataArr = [1, 2, 3, 4, 5];
+let result = dataStr.split(" ");
+console.log("数字：", parseInt(dataNum), parseInt(dataStr));
+
+console.log("Str：", dataStr, result, typeof result);
