@@ -43,8 +43,6 @@ client.on('close',()=>{
   console.log('---客户端已关闭...');
 }) */
 
-
-
 // http --- 客户端
 
 // const http = require('http');
@@ -61,7 +59,7 @@ client.on('close',()=>{
 
 // const client = http.request(options, res=>{
 //   let dataAll = [];
-//   res.on('data', data=>{ 
+//   res.on('data', data=>{
 //     dataAll.push(data)
 //   })
 //   res.on("end", ()=>{
@@ -71,24 +69,41 @@ client.on('close',()=>{
 
 // client.end('{"name":"haysAloe"}');
 
+// const http = require("http");
+// const server = http.createServer((req, res)=>{
+//   let dataAll = [];
+//   req.on("data", data=>{
+//     dataAll.push(data);
+//   })
+//   req.on('end', ()=>{
+//     console.log(Buffer.concat(dataAll).toString())
+//     if(req.headers['content-type'] == 'application/json'){
+//       res.end("已收到：json格式")
+//     }else{
+//       res.end("已收到：其他格式")
+//     }
+//   })
+// })
+//
+// server.listen('1234');
+// server.on("listening", ()=>{
+//   console.log('外部服务已启动')
+// })
 
-const http = require("http");
-const server = http.createServer((req, res)=>{
-  let dataAll = [];
-  req.on("data", data=>{
-    dataAll.push(data);
-  })
-  req.on('end', ()=>{
-    console.log(Buffer.concat(dataAll).toString())
-    if(req.headers['content-type'] == 'application/json'){
-      res.end("已收到：json格式")
-    }else{
-      res.end("已收到：其他格式")
-    }
-  })
-})
+const obj = {
+  a: 11,
+  s: 55,
+};
 
-server.listen('1234');
-server.on("listening", ()=>{
-  console.log('外部服务已启动')
-})
+const arr = [1, 3, 6];
+
+console.log("对象遍历：");
+for (const key in obj) {
+  console.log(key, obj[key]);
+}
+
+console.log("遍历数组");
+for (const [key, value] of arr) {
+  console.log(key, value);
+}
+
