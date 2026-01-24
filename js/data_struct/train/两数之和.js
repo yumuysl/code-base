@@ -1,13 +1,11 @@
 function gerReasult(numlist, target) {
   const resultList = [];
-  const memList = new Map();
+  const memList = new Set(numlist);
   numlist.forEach((value, index) => {
     console.log(index, value);
-    if (memList.has(target - value)) {
+    if (memList.has(target - value) && tar) {
       resultList.push(index);
-      resultList.push(memList.get(target - value));
     }
-    memList.set(value, index);
   });
   console.log("memlist", memList);
   return resultList.sort();
