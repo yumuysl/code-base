@@ -4,49 +4,35 @@ function swap(arr, a, b) {
   arr[b] = tmp;
 }
 
-function insertSort(arr) {
-  let index = 0;
-  for (let i = 0; i < arr.length; i++) {
-    let data = arr[i];
-    for (let j = i; j > 0; j--) {
-      if (arr[j - 1] > data) {
-        index = j - 1;
-        arr[j] = arr[j - 1];
-      }
-    }
-    if (arr[index] > data) {
-      arr[index] = data;
-    }
-  }
-}
-
 function maopaoSort(arr) {
   for (let i = 0; i < arr.length; i++) {
     for (let j = 0; j < arr.length - i; j++) {
       if (arr[j] > arr[j + 1]) {
-        swap(arr, j, j + 1);
+        swap(arr, j + 1, j);
       }
     }
   }
 }
 
-function selectSort(arr) {
-  let min = 0;
+function insertSort(arr) {
+  let currentValue = null;
+  let swapIndex = null;
   for (let i = 0; i < arr.length; i++) {
-    min = i;
-    for (let j = i; j < arr.length; j++) {
-      if (arr[j] < arr[min]) {
-        min = j;
+    currentValue = arr[i];
+    for (let j = i; j > 0; j--) {
+      if (arr[j - 1] > currentValue) {
+        arr[j] = arr[j - 1];
+        swapIndex = j - 1;
       }
     }
-    if (arr[min] < arr[i]) {
-      swap(arr, i, min);
+    if (arr[swapIndex] > currentValue) {
+      arr[swapIndex] = currentValue;
     }
   }
 }
 
-let myArr = [8, 10, 12, 14, 3, 9, 1, 0, 7, 8, 45, 100, 65];
-//insertSort(myArr);
+const myArr = [8, 2, 1, 19, 32, 13, 4, 2, 7, 20, 39, 34, 76, 45];
+console.log("排序前：", myArr);
 // maopaoSort(myArr);
-selectSort(myArr);
-console.log(myArr);
+insertSort(myArr);
+console.log("排序后：", myArr);
