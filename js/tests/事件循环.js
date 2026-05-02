@@ -9,7 +9,7 @@ setTimeout(() => {
 });
 
 Promise.resolve().then(() => {
-  console.log("w--微任务");
+  console.log("w0--微任务");
   setTimeout(() => {
     console.log("s2--宏任务");
     Promise.resolve().then(() => {
