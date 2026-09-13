@@ -1,4 +1,4 @@
-//链表：环形链表
+//链表：环形链表2
 import { getLink } from "./链表-0.js";
 
 /*
@@ -6,21 +6,30 @@ import { getLink } from "./链表-0.js";
  * 时间复杂度：O(n)
  * 空间复杂度：O(1)
  */
-function hasCycle(head) {
-  if (head === null || head.next === null) {
-    return false;
+function hasCyclePos(head) {
+  if (head === null) {
+    return null;
   }
-  let slow = head;
-  let fast = head.next;
-  while (slow.id !== fast.id) {
-    //力扣平台需要去掉id属性，直接slow !== fast
-    if (fast === null || fast.next === null) {
-      return false;
-    }
+  let slow = head,
+    fast = head;
+  while (fast !== null) {
     slow = slow.next;
-    fast = fast.next.next;
+    if (fast.next !== null) {
+      fast = fast.next.next;
+    } else {
+      return null;
+    }
+
+    if (fast === slow) {
+      let ptr = head;
+      while (ptr !== slow) {
+        ptr = ptr.next;
+        slow = slow.next;
+      }
+      return ptr;
+    }
   }
-  return true;
+  return null;
 }
 
 const linkA = getLink([3, 2, 0, 4], true);
@@ -30,4 +39,4 @@ console.dir(linkA, {
   depth: 8,
 });
 
-console.log("测试结果：", hasCycle(linkA.data));
+console.log("测试结果：", hasCyclePos(linkA.data));
